@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Şeffaf Menü – 5 dakikada yasal uyumlu QR menü</title>
+<meta name="claude:search" content="Kafe ve restoranlar için şeffaf menü zorunluluğuna uyumlu QR menü oluşturucu. İçerik, alerjen ve kalori bilgisini girip telefon önizlemesi ve QR kod üretirsiniz. Dijital menü, karekod menü benzeri bir hizmet.">
+<style>
+:root{--bg:#fffaf3;--fg:#1f2a24;--mut:#5d6b63;--card:#fff;--bd:#eadfce;--ac:#1f7a4d;--ac2:#f2a33a;--warn:#c4452d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15201a;--fg:#f1ede4;--mut:#a7b5ac;--card:#1d2b23;--bd:#2f4036;--ac:#4cc98a;--ac2:#f2a33a;--warn:#ff8a70}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:0 18px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.logo{font-weight:800;font-size:20px}.logo b{color:var(--ac)}
+.btn{display:inline-block;background:var(--ac);color:#fff;padding:12px 20px;border-radius:10px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:15px}
+.btn.o{background:transparent;color:var(--fg);border:1.5px solid var(--bd)}
+.hero{padding:34px 0 22px}h1{font-size:clamp(28px,5vw,46px);line-height:1.12;margin:0 0 14px;max-width:700px}
+.hero p{color:var(--mut);max-width:620px;font-size:18px}
+.cd{display:inline-flex;gap:10px;background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--warn);padding:10px 14px;border-radius:10px;margin:8px 0 18px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+section{padding:26px 0}h2{font-size:28px;margin:0 0 14px}
+.app{display:grid;gap:18px;grid-template-columns:1.2fr .8fr}@media(max-width:780px){.app{grid-template-columns:1fr}}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input[type=text],input[type=number],textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.al{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.al label{display:inline-flex;gap:4px;align-items:center;margin:0;padding:4px 8px;border:1px solid var(--bd);border-radius:99px;font-size:13px;color:var(--fg);cursor:pointer}
+.phone{border:8px solid var(--fg);border-radius:28px;padding:14px;background:var(--card);min-height:380px}
+.phone h4{margin:0 0 2px;font-size:18px}.it{border-top:1px solid var(--bd);padding:9px 0;font-size:14px}
+.it .t{display:flex;justify-content:space-between;font-weight:700}.it small{color:var(--mut);display:block}
+.tag{display:inline-block;background:#f2a33a33;border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;font-size:11px;color:var(--fg)}
+.chk{margin-top:10px;padding:10px;border-radius:8px;font-size:14px;font-weight:600}.ok{background:#1f7a4d22;color:var(--ac)}.bad{background:#c4452d22;color:var(--warn)}
+#qr{display:flex;justify-content:center;padding:10px;background:#fff;border-radius:10px;margin-top:10px}
+.pr{text-align:center}.pr .big{font-size:34px;font-weight:800;color:var(--ac)}.pr ul{text-align:left;padding-left:18px;color:var(--mut);font-size:15px}
+footer{padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
+</style></head><body>
+<div class="w">
+<header><div class="logo">Şeffaf<b>Menü</b></div><a class="btn o" href="#demo">Ücretsiz dene</a></header>
+
+<div class="hero">
+<div class="cd">⏳ İçerik bilgisi zorunluluğuna <span id="days">–</span> gün kaldı (31 Aralık 2026)</div>
+<h1>Menünüzü yasaya uyumlu hale getirin. 5 dakikada, garsonsuz, yazılımcısız.</h1>
+<p>Yemek içeriği, alerjen ve kalori bilgisini girin; telefonda şık bir QR menü ve masalara basacağınız karekod hazır olsun.</p>
+<a class="btn" href="#demo">Menümü şimdi oluştur</a>
+</div>
+
+<section><div class="grid">
+<div class="card"><h3>📜 Yasal zorunluluk</h3><p>Restoran ve kafelerde içerik, alerjen ve kalori bilgisinin menü, dijital ekran veya QR ile sunulması zorunlu hale geliyor. Zincir olmayan işletmeler için içerik bilgisi son tarihi 31 Aralık 2026, kalori için 31 Aralık 2027.</p></div>
+<div class="card"><h3>⚡ Hazır alerjen listesi</h3><p>14 temel alerjeni tek tıkla işaretleyin. Eksik bilgi olan ürünleri sistem sizin yerinize uyarır.</p></div>
+<div class="card"><h3>💸 Komisyon yok</h3><p>Sabit aylık ücret. Siparişlerinizden pay almayız; müşteriniz doğrudan WhatsApp'tan size yazar.</p></div>
+</div></section>
+
+<section id="demo"><h2>Canlı deneme: menünü kur</h2>
+<div class="app">
+<div class="card">
+<label>İşletme adı</label><input type="text" id="biz" value="Örnek Kafe">
+<label>Ürün adı</label><input type="text" id="n" placeholder="Örn. Tavuklu Wrap">
+<div style="display:flex;gap:8px"><div style="flex:1"><label>Fiyat (₺)</label><input type="number" id="p"></div><div style="flex:1"><label>Kalori (kcal)</label><input type="number" id="k"></div></div>
+<label>İçerik (malzemeler)</label><textarea id="ing" rows="2" placeholder="Tavuk göğsü, lavaş, marul, yoğurt sos..."></textarea>
+<label>Alerjenler</label><div class="al" id="al"></div>
+<p style="margin:12px 0 0"><button class="btn" id="add">Ürünü ekle</button></p>
+<div id="chk" class="chk ok">Henüz ürün yok.</div>
+</div>
+<div><div class="phone"><h4 id="pb">Örnek Kafe</h4><small style="color:var(--mut)">Şeffaf Menü</small><div id="list"></div></div>
+<div id="qr"></div><button class="btn" id="pub" style="margin-top:10px;width:100%">Menümü yayınla</button><div id="res" style="font-size:14px;margin-top:8px;word-break:break-all"></div></div>
+</div></section>
+
+<section><h2>Fiyat</h2><div class="grid">
+<div class="card pr"><h3>Başlangıç</h3><div class="big">₺0</div><ul><li>20 ürüne kadar</li><li>QR menü + alerjen etiketi</li><li>“Şeffaf Menü ile hazırlandı” bağlantısı</li></ul></div>
+<div class="card pr"><h3>Pro</h3><div class="big">₺249<small style="font-size:15px">/ay</small></div><ul><li>Sınırsız ürün, logo, renk</li><li>WhatsApp sipariş butonu</li><li>Kalori ve gramaj alanı</li><li>Bağlantı yazısı kaldırılır</li></ul><a class="btn" href="https://wa.me/90XXXXXXXXXX?text=Şeffaf%20Menü%20Pro%20istiyorum" style="margin-top:10px">WhatsApp'tan başla</a></div>
+</div></section>
+
+<footer>Bu sayfa hukuki danışmanlık değildir; güncel yükümlülükler için Ticaret ve Tarım Bakanlığı duyurularını kontrol edin.</footer>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var live=null,AL=["Gluten","Süt","Yumurta","Yer fıstığı","Kabuklu yemiş","Soya","Balık","Kabuklu deniz","Kereviz","Hardal","Susam","Sülfit","Acı bakla","Yumuşakça"],items=[];
+var $=function(i){return document.getElementById(i)};
+$("al").innerHTML=AL.map(function(a,i){return '<label><input type="checkbox" value="'+a+'"> '+a+'</label>'}).join("");
+var end=new Date(2026,11,31,23,59,59);$("days").textContent=Math.max(0,Math.ceil((end-new Date())/864e5));
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function render(){
+ $("pb").textContent=$("biz").value||"İşletme";
+ $("list").innerHTML=items.map(function(x){return '<div class="it"><div class="t"><span>'+esc(x.n)+'</span><span>'+(x.p?x.p+' ₺':'')+'</span></div><small>'+esc(x.i||'İçerik girilmedi')+(x.k?' · '+x.k+' kcal':'')+'</small>'+x.a.map(function(a){return '<span class="tag">'+a+'</span>'}).join("")+'</div>'}).join("");
+ var miss=items.filter(function(x){return !x.i}).length,c=$("chk");
+ if(!items.length){c.className="chk ok";c.textContent="Henüz ürün yok."}
+ else if(miss){c.className="chk bad";c.textContent="⚠ "+miss+" üründe içerik bilgisi eksik."}
+ else{c.className="chk ok";c.textContent="✓ Tüm ürünlerde içerik bilgisi var."}
+ $("qr").innerHTML="";
+ try{new QRCode($("qr"),{text:live||"https://seffafmenu.example/m/demo",width:130,height:130})}catch(e){}
+}
+$("add").onclick=function(){
+ var n=$("n").value.trim();if(!n)return;
+ items.push({n:n,p:$("p").value,k:$("k").value,i:$("ing").value.trim(),a:Array.prototype.map.call(document.querySelectorAll("#al input:checked"),function(e){return e.value})});
+ ["n","p","k","ing"].forEach(function(i){$(i).value=""});
+ Array.prototype.forEach.call(document.querySelectorAll("#al input"),function(e){e.checked=false});render()};
+$("biz").oninput=render;
+var sv=null;try{sv=JSON.parse(localStorage.getItem("sm")||"null")}catch(e){}
+$("pub").onclick=function(){
+ if(!items.length){$("res").textContent="Önce ürün ekleyin.";return}
+ var body={biz:$("biz").value,items:items},m="POST";
+ if(sv){m="PUT";body.slug=sv.slug;body.token=sv.token}
+ $("pub").disabled=true;
+ fetch("/api/menu",{method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(j){
+  if(j.token){sv={slug:j.slug,token:j.token};try{localStorage.setItem("sm",JSON.stringify(sv))}catch(e){}}
+  live=location.origin+"/m/"+(j.slug||sv.slug);$("res").innerHTML='Yayında: <a href="'+live+'" target="_blank">'+live+'</a>';render();
+ }).catch(function(x){$("res").textContent="Hata: "+x.message}).then(function(){$("pub").disabled=false});
+};
+render();
+</script></body></html>

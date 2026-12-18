@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menü</title>
+<style>:root{--bg:#fffaf3;--fg:#1f2a24;--m:#5d6b63;--bd:#eadfce;--ac:#1f7a4d}@media(prefers-color-scheme:dark){:root{--bg:#15201a;--fg:#f1ede4;--m:#a7b5ac;--bd:#2f4036;--ac:#4cc98a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}.w{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{margin:0 0 4px}.it{border-top:1px solid var(--bd);padding:12px 0}.t{display:flex;justify-content:space-between;font-weight:700}small{color:var(--m);display:block}
+.tag{display:inline-block;background:#f2a33a44;border-radius:6px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}footer{margin-top:24px;text-align:center;font-size:13px}a{color:var(--ac)}</style></head>
+<body><div class="w"><h1 id="b">…</h1><div id="l"></div><footer><a href="/">Şeffaf Menü ile hazırlandı</a></footer></div>
+<script>
+var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+fetch("/api/menu?slug="+encodeURIComponent(location.pathname.split("/")[2]||"")).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
+document.title=m.biz;document.getElementById("b").textContent=m.biz;
+document.getElementById("l").innerHTML=m.items.map(function(x){return '<div class="it"><div class="t"><span>'+e(x.n)+'</span><span>'+(x.p?e(x.p)+' ₺':'')+'</span></div><small>'+e(x.i||'İçerik bilgisi girilmedi')+(x.k?' · '+e(x.k)+' kcal':'')+'</small>'+x.a.map(function(a){return '<span class="tag">'+e(a)+'</span>'}).join("")+'</div>'}).join("")
+}).catch(function(){document.getElementById("b").textContent="Menü bulunamadı"});
+</script></body></html>
