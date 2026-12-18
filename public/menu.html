@@ -1,13 +1,19 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menü</title>
-<style>:root{--bg:#fffaf3;--fg:#1f2a24;--m:#5d6b63;--bd:#eadfce;--ac:#1f7a4d}@media(prefers-color-scheme:dark){:root{--bg:#15201a;--fg:#f1ede4;--m:#a7b5ac;--bd:#2f4036;--ac:#4cc98a}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}.w{max-width:560px;margin:0 auto;padding:20px 16px 40px}
-h1{margin:0 0 4px}.it{border-top:1px solid var(--bd);padding:12px 0}.t{display:flex;justify-content:space-between;font-weight:700}small{color:var(--m);display:block}
-.tag{display:inline-block;background:#f2a33a44;border-radius:6px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px}footer{margin-top:24px;text-align:center;font-size:13px}a{color:var(--ac)}</style></head>
-<body><div class="w"><h1 id="b">…</h1><div id="l"></div><footer><a href="/">Şeffaf Menü ile hazırlandı</a></footer></div>
+<style>:root{--bg:#fffaf3;--fg:#1f2a24;--m:#5d6b63;--bd:#eadfce;--ac:#1f7a4d;--w:#c4452d}@media(prefers-color-scheme:dark){:root{--bg:#15201a;--fg:#f1ede4;--m:#a7b5ac;--bd:#2f4036;--ac:#4cc98a;--w:#ff8a70}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}.w{max-width:600px;margin:0 auto;padding:18px 16px 40px}h1{margin:0}h3{margin:20px 0 4px;color:var(--ac)}
+.it{border-top:1px solid var(--bd);padding:11px 0}.t{display:flex;justify-content:space-between;font-weight:700}small{color:var(--m);display:block}.tag{display:inline-block;border-radius:6px;padding:1px 7px;margin:3px 4px 0 0;font-size:12px;background:#f2a33a55}.tag.r{background:#c4452d33;color:var(--w);font-weight:700}
+.f{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.f button{border:1px solid var(--bd);background:transparent;color:var(--fg);border-radius:99px;padding:4px 10px;font-size:13px}.f button.on{background:var(--w);color:#fff;border-color:var(--w)}.out{opacity:.5}
+.n{font-size:13px;color:var(--m);border:1px dashed var(--bd);border-radius:8px;padding:8px;margin-top:8px}footer{margin-top:24px;text-align:center;font-size:13px}a{color:var(--ac)}</style></head>
+<body><div class="w"><h1 id="b">…</h1><div class="n">Alerjeniniz mi var? Aşağıdan seçin, o içeriği taşıyan ürünler gizlenir. Bilgi için lütfen işletmeye de danışın.</div><div class="f" id="f"></div><div id="l"></div>
+<footer><a href="/">Şeffaf Menü ile hazırlandı</a></footer></div>
 <script>
-var e=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-fetch("/api/menu?slug="+encodeURIComponent(location.pathname.split("/")[2]||"")).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){
-document.title=m.biz;document.getElementById("b").textContent=m.biz;
-document.getElementById("l").innerHTML=m.items.map(function(x){return '<div class="it"><div class="t"><span>'+e(x.n)+'</span><span>'+(x.p?e(x.p)+' ₺':'')+'</span></div><small>'+e(x.i||'İçerik bilgisi girilmedi')+(x.k?' · '+e(x.k)+' kcal':'')+'</small>'+x.a.map(function(a){return '<span class="tag">'+e(a)+'</span>'}).join("")+'</div>'}).join("")
-}).catch(function(){document.getElementById("b").textContent="Menü bulunamadı"});
+var AL=["Gluten","Süt","Yumurta","Yer fıstığı","Kabuklu yemiş","Soya","Balık","Kabuklu deniz","Kereviz","Hardal","Susam","Sülfit","Acı bakla","Yumuşakça"],ex={},M=null;
+var E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+function draw(){document.getElementById("f").innerHTML=AL.map(function(a,i){return '<button class="'+(ex[a]?'on':'')+'" onclick="tg('+i+')">'+a+(ex[a]?' ✕':'')+'</button>'}).join("");
+ var cats=[];M.data.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
+ document.getElementById("l").innerHTML=cats.map(function(c){var h=M.data.filter(function(x){return x.c===c&&!x.a.some(function(a){return ex[a]})}).map(function(x){
+ return '<div class="it'+(x.out?' out':'')+'"><div class="t"><span>'+E(x.n)+(x.out?' (tükendi)':'')+'</span><span>'+(x.p?E(x.p)+' ₺':'')+'</span></div><small>'+(x.meat?'Et türü: '+E(x.meat)+'. ':'')+E(x.i||'Bileşen bilgisi girilmedi')+(x.k?' · '+E(x.k)+' kcal':'')+(x.g?' · '+E(x.g)+' g':'')+'</small>'
+ +x.a.map(function(a){return '<span class="tag r">'+E(a)+'</span>'}).join("")+(x.alc?'<span class="tag r">Alkol içerir</span>':'')+(x.pork?'<span class="tag r">Domuz kaynaklı bileşen içerir</span>':'')+'</div>'}).join("");return h?'<h3>'+E(c)+'</h3>'+h:''}).join("")}
+function tg(i){ex[AL[i]]=!ex[AL[i]];draw()}
+fetch("/api/menu?slug="+encodeURIComponent(location.pathname.split("/")[2]||"")).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(m){M=m;document.title=m.biz;document.getElementById("b").textContent=m.biz;draw()}).catch(function(){document.getElementById("b").textContent="Menü bulunamadı"});
 </script></body></html>

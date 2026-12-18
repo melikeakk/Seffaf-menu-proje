@@ -39,12 +39,12 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
 <div class="hero">
 <div class="cd">⏳ İçerik bilgisi zorunluluğuna <span id="days">–</span> gün kaldı (31 Aralık 2026)</div>
 <h1>Menünüzü yasaya uyumlu hale getirin. 5 dakikada, garsonsuz, yazılımcısız.</h1>
-<p>Yemek içeriği, alerjen ve kalori bilgisini girin; telefonda şık bir QR menü ve masalara basacağınız karekod hazır olsun.</p>
+<p>Et türü, bileşen, alerjen, alkol/domuz ve kalori bilgisini girin; telefonda şık bir QR menü ve masalara basacağınız karekod hazır olsun.</p>
 <a class="btn" href="#demo">Menümü şimdi oluştur</a>
 </div>
 
 <section><div class="grid">
-<div class="card"><h3>📜 Yasal zorunluluk</h3><p>Restoran ve kafelerde içerik, alerjen ve kalori bilgisinin menü, dijital ekran veya QR ile sunulması zorunlu hale geliyor. Zincir olmayan işletmeler için içerik bilgisi son tarihi 31 Aralık 2026, kalori için 31 Aralık 2027.</p></div>
+<div class="card"><h3>📜 Yasal zorunluluk</h3><p>Restoran ve kafelerde içerik, alerjen ve kalori bilgisinin menü, dijital ekran veya QR ile sunulması zorunlu hale geliyor. Aynı ilde 3 ve üzeri şubesi olanlar için son tarih 31 Aralık 2026; diğer işletmelerde bileşen bilgisi için 31 Aralık 2026, kalori için 31 Aralık 2027. Alerjen bilgisi ise 2020'den beri zorunlu.</p></div>
 <div class="card"><h3>⚡ Hazır alerjen listesi</h3><p>14 temel alerjeni tek tıkla işaretleyin. Eksik bilgi olan ürünleri sistem sizin yerinize uyarır.</p></div>
 <div class="card"><h3>💸 Komisyon yok</h3><p>Sabit aylık ücret. Siparişlerinizden pay almayız; müşteriniz doğrudan WhatsApp'tan size yazar.</p></div>
 </div></section>
@@ -61,12 +61,12 @@ footer{padding:26px 0 40px;color:var(--mut);font-size:13px;text-align:center}
 <div id="chk" class="chk ok">Henüz ürün yok.</div>
 </div>
 <div><div class="phone"><h4 id="pb">Örnek Kafe</h4><small style="color:var(--mut)">Şeffaf Menü</small><div id="list"></div></div>
-<div id="qr"></div><button class="btn" id="pub" style="margin-top:10px;width:100%">Menümü yayınla</button><div id="res" style="font-size:14px;margin-top:8px;word-break:break-all"></div></div>
+<div id="qr"></div><a class="btn" href="/panel.html" style="margin-top:10px;display:block;text-align:center">Hesap aç ve menümü yayınla</a></div>
 </div></section>
 
 <section><h2>Fiyat</h2><div class="grid">
 <div class="card pr"><h3>Başlangıç</h3><div class="big">₺0</div><ul><li>20 ürüne kadar</li><li>QR menü + alerjen etiketi</li><li>“Şeffaf Menü ile hazırlandı” bağlantısı</li></ul></div>
-<div class="card pr"><h3>Pro</h3><div class="big">₺249<small style="font-size:15px">/ay</small></div><ul><li>Sınırsız ürün, logo, renk</li><li>WhatsApp sipariş butonu</li><li>Kalori ve gramaj alanı</li><li>Bağlantı yazısı kaldırılır</li></ul><a class="btn" href="https://wa.me/905521070570?text=Şeffaf%20Menü%20Pro%20istiyorum" style="margin-top:10px">WhatsApp'tan başla</a></div>
+<div class="card pr"><h3>Pro</h3><div class="big">₺249<small style="font-size:15px">/ay</small></div><ul><li>Sınırsız ürün, logo, renk</li><li>WhatsApp sipariş butonu</li><li>Kalori ve gramaj alanı</li><li>Bağlantı yazısı kaldırılır</li></ul><a class="btn" href="https://wa.me/90XXXXXXXXXX?text=Şeffaf%20Menü%20Pro%20istiyorum" style="margin-top:10px">WhatsApp'tan başla</a></div>
 </div></section>
 
 <footer>Bu sayfa hukuki danışmanlık değildir; güncel yükümlülükler için Ticaret ve Tarım Bakanlığı duyurularını kontrol edin.</footer>
@@ -94,16 +94,5 @@ $("add").onclick=function(){
  ["n","p","k","ing"].forEach(function(i){$(i).value=""});
  Array.prototype.forEach.call(document.querySelectorAll("#al input"),function(e){e.checked=false});render()};
 $("biz").oninput=render;
-var sv=null;try{sv=JSON.parse(localStorage.getItem("sm")||"null")}catch(e){}
-$("pub").onclick=function(){
- if(!items.length){$("res").textContent="Önce ürün ekleyin.";return}
- var body={biz:$("biz").value,items:items},m="POST";
- if(sv){m="PUT";body.slug=sv.slug;body.token=sv.token}
- $("pub").disabled=true;
- fetch("/api/menu",{method:m,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error);return j})}).then(function(j){
-  if(j.token){sv={slug:j.slug,token:j.token};try{localStorage.setItem("sm",JSON.stringify(sv))}catch(e){}}
-  live=location.origin+"/m/"+(j.slug||sv.slug);$("res").innerHTML='Yayında: <a href="'+live+'" target="_blank">'+live+'</a>';render();
- }).catch(function(x){$("res").textContent="Hata: "+x.message}).then(function(){$("pub").disabled=false});
-};
 render();
 </script></body></html>

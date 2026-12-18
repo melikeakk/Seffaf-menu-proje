@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Panel – Şeffaf Menü</title>
+<style>:root{--bg:#fffaf3;--fg:#1f2a24;--m:#5d6b63;--c:#fff;--bd:#eadfce;--ac:#1f7a4d;--w:#c4452d}@media(prefers-color-scheme:dark){:root{--bg:#15201a;--fg:#f1ede4;--m:#a7b5ac;--c:#1d2b23;--bd:#2f4036;--ac:#4cc98a;--w:#ff8a70}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}.w{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}h2,h3{margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--m);margin:8px 0 3px}input[type=text],input[type=email],input[type=password],input[type=number],select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-weight:700;cursor:pointer;font-size:15px}.btn.o{background:transparent;color:var(--fg);border:1px solid var(--bd)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}.al{display:flex;flex-wrap:wrap;gap:6px}.al label,.ck{display:inline-flex;align-items:center;gap:4px;margin:0;padding:4px 9px;border:1px solid var(--bd);border-radius:99px;font-size:13px;color:var(--fg)}
+.it{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--bd);padding:9px 0}.it small{color:var(--m);display:block}.chk{padding:10px;border-radius:8px;font-weight:600;font-size:14px;margin:8px 0}.ok{background:#1f7a4d22;color:var(--ac)}.bad{background:#c4452d22;color:var(--w)}
+.top{display:flex;justify-content:space-between;align-items:center}#qr{background:#fff;display:inline-block;padding:10px;border-radius:8px}</style></head><body><div class="w">
+<div class="top"><h2>Şeffaf<span style="color:var(--ac)">Menü</span> Paneli</h2><div id="who" style="font-size:13px;color:var(--m)"></div></div>
+<div id="auth" class="card" hidden><h3>Giriş yap veya hesap aç</h3><label>E-posta</label><input type="email" id="em"><label>Şifre (en az 8 karakter)</label><input type="password" id="pw">
+<p class="row"><button class="btn" onclick="auth('login')">Giriş yap</button><button class="btn o" onclick="auth('register')">Hesap aç</button></p><div id="am" style="color:var(--w);font-size:14px"></div></div>
+<div id="app" hidden>
+<div class="card"><label>İşletme adı</label><input type="text" id="biz" maxlength="60"></div>
+<div class="card"><h3 id="ft">Ürün ekle</h3>
+<div class="row"><div><label>Kategori</label><input type="text" id="c" placeholder="Örn. Ana yemekler"></div><div><label>Ürün adı</label><input type="text" id="n"></div></div>
+<div class="row"><div><label>Fiyat (₺)</label><input type="text" id="p"></div><div><label>Kalori (kcal/porsiyon)</label><input type="number" id="k"></div><div><label>Gramaj (g)</label><input type="number" id="g"></div></div>
+<label>Etin türü</label><select id="meat"><option value="">Et içermiyor</option><option value="dana">Dana</option><option value="kuzu">Kuzu</option><option value="kanatlı">Kanatlı</option><option value="balık">Balık</option><option value="karışık">Karışık</option></select>
+<label>Temel bileşenler / hammaddeler</label><textarea id="i" rows="2" placeholder="Örn. dana kıyma, soğan, yumurta, galeta unu"></textarea>
+<label>Alerjenler</label><div class="al" id="al"></div>
+<p class="row" style="margin-top:10px"><span class="ck"><input type="checkbox" id="alc"> Alkol içerir</span><span class="ck"><input type="checkbox" id="pork"> Domuz kaynaklı bileşen içerir</span><span class="ck"><input type="checkbox" id="out"> Tükendi</span></p>
+<p><button class="btn" onclick="saveItem()" id="sb">Ekle</button> <button class="btn o" onclick="reset()">Temizle</button></p></div>
+<div class="card"><h3>Menün</h3><div id="chk" class="chk ok"></div><div id="list"></div>
+<p><button class="btn" onclick="save()">Kaydet ve yayınla</button></p><div id="pubs"></div></div>
+<p><button class="btn o" onclick="logout()">Çıkış</button></p></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+var AL=["Gluten","Süt","Yumurta","Yer fıstığı","Kabuklu yemiş","Soya","Balık","Kabuklu deniz","Kereviz","Hardal","Susam","Sülfit","Acı bakla","Yumuşakça"],items=[],slug="",ed=-1;
+var $=function(i){return document.getElementById(i)},E=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+$("al").innerHTML=AL.map(function(a){return '<label><input type="checkbox" value="'+a+'"> '+a+'</label>'}).join("");
+function api(u,m,b){return fetch(u,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Hata");return j})})}
+function auth(a){api("/api/auth?a="+a,"POST",{email:$("em").value,pw:$("pw").value}).then(load).catch(function(e){$("am").textContent=e.message})}
+function logout(){api("/api/auth?a=logout","POST",{}).then(function(){location.reload()})}
+function load(){return api("/api/auth").then(function(j){if(!j.user){$("auth").hidden=false;$("app").hidden=true;return}
+ $("auth").hidden=true;$("app").hidden=false;$("who").textContent=j.user.email;
+ return api("/api/menu").then(function(m){slug=m.slug;$("biz").value=m.biz;items=m.data||[];render()})})}
+function reset(){ed=-1;["c","n","p","k","g","i"].forEach(function(x){$(x).value=""});$("meat").value="";["alc","pork","out"].forEach(function(x){$(x).checked=false});
+ Array.prototype.forEach.call(document.querySelectorAll("#al input"),function(e){e.checked=false});$("sb").textContent="Ekle";$("ft").textContent="Ürün ekle"}
+function saveItem(){var n=$("n").value.trim();if(!n){alert("Ürün adı gerekli");return}
+ var o={c:$("c").value.trim()||"Menü",n:n,p:$("p").value.trim(),k:$("k").value,g:$("g").value,meat:$("meat").value,i:$("i").value.trim(),alc:$("alc").checked,pork:$("pork").checked,out:$("out").checked,
+ a:Array.prototype.map.call(document.querySelectorAll("#al input:checked"),function(e){return e.value})};
+ if(ed>=0)items[ed]=o;else items.push(o);reset();render()}
+function edit(i){var x=items[i];ed=i;$("c").value=x.c;$("n").value=x.n;$("p").value=x.p;$("k").value=x.k;$("g").value=x.g;$("meat").value=x.meat;$("i").value=x.i;$("alc").checked=x.alc;$("pork").checked=x.pork;$("out").checked=x.out;
+ Array.prototype.forEach.call(document.querySelectorAll("#al input"),function(e){e.checked=x.a.indexOf(e.value)>-1});$("sb").textContent="Güncelle";$("ft").textContent="Ürünü düzenle";scrollTo(0,0)}
+function del(i){if(confirm("Bu ürün silinsin mi?")){items.splice(i,1);render()}}
+function render(){var cats=[];items.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
+ $("list").innerHTML=cats.map(function(c){return '<h4 style="margin:12px 0 0">'+E(c)+'</h4>'+items.map(function(x,i){return x.c!==c?'':'<div class="it"><div><b>'+E(x.n)+'</b> '+(x.p?E(x.p)+' ₺':'')+(x.out?' (tükendi)':'')+'<small>'+(x.meat?'Et: '+E(x.meat)+' · ':'')+E(x.i||'⚠ Bileşen girilmedi')+(x.k?' · '+E(x.k)+' kcal':'')+'</small></div><div><button class="btn o" onclick="edit('+i+')">Düzenle</button> <button class="btn o" onclick="del('+i+')">Sil</button></div></div>'}).join("")}).join("");
+ var miss=items.filter(function(x){return !x.i}).length,c=$("chk");
+ if(!items.length){c.className="chk ok";c.textContent="Henüz ürün yok."}else if(miss){c.className="chk bad";c.textContent="⚠ "+miss+" üründe bileşen bilgisi eksik."}else{c.className="chk ok";c.textContent="✓ Tüm ürünlerde bileşen bilgisi var. (Kalori zorunluluğu çoğu işletme için 31 Aralık 2027.)"}}
+function save(){api("/api/menu","PUT",{biz:$("biz").value,items:items}).then(function(j){var u=location.origin+"/m/"+j.slug;
+ $("pubs").innerHTML='<p>Yayında: <a href="'+u+'" target="_blank">'+u+'</a></p><div id="qr"></div><p><button class="btn o" onclick="dl()">QR kodu indir (PNG)</button></p>';
+ new QRCode($("qr"),{text:u,width:220,height:220})}).catch(function(e){alert(e.message)})}
+function dl(){var c=document.querySelector("#qr canvas"),a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="menu-qr.png";a.click()}
+load();
+</script></body></html>
